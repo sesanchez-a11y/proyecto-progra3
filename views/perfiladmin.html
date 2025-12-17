@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración Académico (Bootstrap)</title>
+    <!-- Incluye Bootstrap CSS 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Incluye Font Awesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="../public/css/perfiladmin.css">
+</head>
+<body>
+
+    <!-- Barra de Navegación Superior -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand me-4" href="#">Sistema Admin</a>
+            
+            <!-- Perfil de Usuario con Menú Desplegable -->
+            <div class="dropdown ms-auto">
+                <a class="nav-link dropdown-toggle d-flex align-items-center text-white" 
+                   href="#" 
+                   id="userDropdownMenu" 
+                   role="button" 
+                   data-bs-toggle="dropdown" 
+                   aria-expanded="false">
+                    <span class="d-none d-sm-inline me-2">Administrador Principal</span>
+                    <img src="https://placehold.co/100x100/374151/ffffff?text=AD" 
+                         alt="Avatar" 
+                         class="rounded-circle border border-secondary" 
+                         style="width: 32px; height: 32px;">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdownMenu">
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-user-circle me-2"></i> Mi Perfil</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="fas fa-cogs me-2"></i> Ajustes</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Fija -->
+    <div class="sidebar">
+        <div class="d-flex flex-column h-100">
+            <ul class="nav nav-pills flex-column mb-auto">
+                <!-- Dashboard -->
+                <li class="nav-item mb-1">
+                    <a href="#" class="nav-link" aria-current="page" data-target="dashboardContent">
+                        <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                    </a>
+                </li>
+                
+                <!-- Administración (Desplegable) -->
+                <li class="mb-1">
+                    <button class="btn btn-toggle d-inline-flex align-items-center rounded border-0 nav-link text-white w-100 text-start" 
+                            id="adminDropdown" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#adminSubmenu" 
+                            aria-expanded="true">
+                        <i class="fas fa-users-cog me-2"></i> Administración
+                        <i class="fas fa-chevron-right ms-auto" id="adminDropdownArrow" style="transition: transform 0.2s;"></i>
+                    </button>
+                    
+                    <!-- Sub-menú Desplegable -->
+                    <div class="collapse show" id="adminSubmenu">
+                        <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small ms-3">
+                            <!-- Gestión de Usuarios (Activo por defecto) -->
+                            <li>
+                                <a href="#" id="linkUsuarios" class="nav-link ps-3 py-2 rounded-0 active" data-target="usuariosContent">
+                                    Gestión de Usuarios
+                                </a>
+                            </li>
+                            <!-- Gestión de Alojamientos -->
+                            <li>
+                                <a href="#" id="linkAlojamientos" class="nav-link ps-3 py-2 rounded-0" data-target="alojamientosContent">
+                                    Gestión de Alojamientos
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="nav-link ps-3 py-2 rounded-0" data-target="logsContent">
+                                    Logs y Auditoría
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Productos -->
+                <li class="nav-item mb-1">
+                    <a href="#" class="nav-link" data-target="productosContent">
+                        <i class="fas fa-box-open me-2"></i> Productos
+                    </a>
+                </li>
+                
+                <!-- Configuración -->
+                <li class="nav-item mb-1">
+                    <a href="#" class="nav-link" data-target="configuracionContent">
+                        <i class="fas fa-cog me-2"></i> Configuración
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        <div class="container-fluid">
+
+            <!-- 1. SECCIÓN DE GESTIÓN DE USUARIOS (Visible por defecto) -->
+            <section id="usuariosContent" class="content-section" style="display: block;">
+                <h1 class="display-6 text-dark mb-4 border-bottom pb-2">Gestión de Usuarios</h1>
+                
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        
+                        <!-- Barra de Herramientas -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <input type="text" placeholder="Buscar por Nombre, Cédula o Correo..." class="form-control w-25">
+                            <!-- BOTÓN DE AGREGAR USUARIO CON MODAL -->
+                            <button class="btn btn-primary d-flex align-items-center" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#createUserModal">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Agregar Usuario
+                            </button>
+                        </div>
+
+                        <!-- Tabla de Gestión de Usuarios -->
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Correo</th>
+                                        <th scope="col">Cédula</th>
+                                        <th scope="col">Rol</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col" class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Fila de ejemplo 1 -->
+                                    <tr>
+                                        <td>U-1001</td>
+                                        <td>Mateo Garcia</td>
+                                        <td>mateo.g@correoacademico.edu</td>
+                                        <td>0954345000</td>
+                                        <td>
+                                            <span class="badge text-bg-info">PROFESOR</span>
+                                        </td>
+                                        <td><span class="badge text-bg-success">Activo</span></td>
+                                        <td class="text-center">
+                                            <!-- Botón Editar Usuario con data-id -->
+                                            <button class="btn btn-sm btn-warning me-2 edit-user" data-id="U-1001">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </button>
+                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i> Eliminar</button>
+                                        </td>
+                                    </tr>
+                                    <!-- Fila de ejemplo 2 -->
+                                    <tr>
+                                        <td>U-1002</td>
+                                        <td>Andrea López</td>
+                                        <td>andrea.l@correoacademico.edu</td>
+                                        <td>1703248901</td>
+                                        <td>
+                                            <span class="badge text-bg-secondary">ESTUDIANTE</span>
+                                        </td>
+                                        <td><span class="badge text-bg-success">Activo</span></td>
+                                        <td class="text-center">
+                                            <!-- Botón Editar Usuario con data-id -->
+                                            <button class="btn btn-sm btn-warning me-2 edit-user" data-id="U-1002">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </button>
+                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i> Eliminar</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 2. SECCIÓN DE GESTIÓN DE ALOJAMIENTOS (Oculta por defecto) -->
+            <section id="alojamientosContent" class="content-section" style="display: none;">
+                <h1 class="display-6 text-dark mb-4 border-bottom pb-2">Gestión de Alojamientos</h1>
+                
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        
+                        <!-- Barra de Herramientas -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <input type="text" placeholder="Buscar Alojamiento por Nombre o Ubicación..." class="form-control w-25">
+                            <!-- BOTÓN DE NUEVO ALOJAMIENTO CON MODAL -->
+                            <button class="btn btn-success d-flex align-items-center"
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#createAlojamientoModal">
+                                <i class="fas fa-plus-circle me-2"></i>
+                                Nuevo Alojamiento
+                            </button>
+                        </div>
+
+                        <!-- Tabla de Gestión de Alojamientos -->
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Id</th>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Descripción Breve</th>
+                                        <th scope="col">Ubicación</th>
+                                        <th scope="col">Precio Noche</th>
+                                        <th scope="col">Capacidad</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col" class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Fila de ejemplo 1 -->
+                                    <tr>
+                                        <td>A-001</td>
+                                        <td>Cabaña Rústica</td>
+                                        <td class="text-truncate" style="max-width: 250px;">Desconéctate de la ciudad...</td>
+                                        <td>Sierra Nevada</td>
+                                        <td class="fw-bold text-success">$45.00</td>
+                                        <td>2</td>
+                                        <td><span class="badge text-bg-success">Activo</span></td>
+                                        <td class="text-center">
+                                            <!-- Botón Editar Alojamiento con data-id -->
+                                            <button class="btn btn-sm btn-warning me-2 edit-alojamiento" data-id="A-001">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </button>
+                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i> Eliminar</button>
+                                        </td>
+                                    </tr>
+                                    <!-- Fila de ejemplo 2 -->
+                                    <tr>
+                                        <td>A-002</td>
+                                        <td>Suite Vista al Mar</td>
+                                        <td class="text-truncate" style="max-width: 250px;">Despierta con el sonido de las olas...</td>
+                                        <td>Playa El Murciélago</td>
+                                        <td class="fw-bold text-success">$120.00</td>
+                                        <td>4</td>
+                                        <td><span class="badge text-bg-success">Activo</span></td>
+                                        <td class="text-center">
+                                            <!-- Botón Editar Alojamiento con data-id -->
+                                            <button class="btn btn-sm btn-warning me-2 edit-alojamiento" data-id="A-002">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </button>
+                                            <button class="btn btn-sm btn-danger"><i class="fas fa-trash-alt"></i> Eliminar</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. OTRAS SECCIONES DE CONTENIDO -->
+            <section id="dashboardContent" class="content-section" style="display: none;">
+                <div class="card shadow-sm p-4">
+                    <h1 class="display-6 text-dark mb-4">Dashboard Principal</h1>
+                    <p class="text-muted">Métricas clave y resumen general del sistema.</p>
+                </div>
+            </section>
+
+            <section id="logsContent" class="content-section" style="display: none;">
+                <div class="card shadow-sm p-4">
+                    <h1 class="display-6 text-dark mb-4">Logs y Auditoría</h1>
+                    <p class="text-muted">Historial detallado de operaciones del sistema.</p>
+                </div>
+            </section>
+            
+            <section id="productosContent" class="content-section" style="display: none;">
+                <div class="card shadow-sm p-4">
+                    <h1 class="display-6 text-dark mb-4">Gestión de Productos (Académicos/Servicios)</h1>
+                    <p class="text-muted">Contenido para la administración de productos o servicios académicos.</p>
+                </div>
+            </section>
+            
+            <section id="configuracionContent" class="content-section" style="display: none;">
+                <div class="card shadow-sm p-4">
+                    <h1 class="display-6 text-dark mb-4">Configuración del Sistema</h1>
+                    <p class="text-muted">Opciones globales y parámetros de la aplicación.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    
+    <!-- MODAL DE CREACIÓN DE USUARIO -->
+    <div class="modal fade" id="createUserModal" tabindex="-1" aria-labelledby="createUserModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="createUserModalLabel"><i class="fas fa-user-plus me-2"></i> Crear Nuevo Usuario</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="createUserForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="newUserNombre" class="form-label">Nombre Completo</label>
+                  <input type="text" class="form-control" id="newUserNombre" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="newUserCorreo" class="form-label">Correo Electrónico</label>
+                  <input type="email" class="form-control" id="newUserCorreo" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="newUserCedula" class="form-label">Cédula / Identificación</label>
+                  <input type="text" class="form-control" id="newUserCedula">
+                </div>
+                <div class="col-md-6">
+                  <label for="newUserRol" class="form-label">Rol</label>
+                  <select class="form-select" id="newUserRol" required>
+                    <option value="USUARIO">USUARIO</option>
+                    <option value="ADMINISTRADOR">ADMIN</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="newUserPassword" class="form-label">Contraseña Inicial</label>
+                  <input type="password" class="form-control" id="newUserPassword" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="newUserEstado" class="form-label">Estado</label>
+                  <select class="form-select" id="newUserEstado" required>
+                    <option value="Activo" selected>Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="crearNuevoUsuario()">Crear Usuario</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- MODAL DE CREACIÓN DE ALOJAMIENTO -->
+    <div class="modal fade" id="createAlojamientoModal" tabindex="-1" aria-labelledby="createAlojamientoModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="createAlojamientoModalLabel"><i class="fas fa-plus-circle me-2"></i> Crear Nuevo Alojamiento</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="createAlojamientoForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="newAlojamientoNombre" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="newAlojamientoNombre" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="newAlojamientoUbicacion" class="form-label">Ubicación</label>
+                  <input type="text" class="form-control" id="newAlojamientoUbicacion" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="newAlojamientoPrecio" class="form-label">Precio Noche ($)</label>
+                  <input type="number" step="0.01" class="form-control" id="newAlojamientoPrecio" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="newAlojamientoCapacidad" class="form-label">Capacidad (Personas)</label>
+                  <input type="number" class="form-control" id="newAlojamientoCapacidad" required>
+                </div>
+                <div class="col-12">
+                  <label for="newAlojamientoDescripcion" class="form-label">Descripción</label>
+                  <textarea class="form-control" id="newAlojamientoDescripcion" rows="3"></textarea>
+                </div>
+                <div class="col-12 mt-3">
+                  <label for="newAlojamientoFotos" class="form-label">Subir Imágenes (Opcional)</label>
+                  <input class="form-control" type="file" id="newAlojamientoFotos" multiple accept="image/*">
+                </div>
+                <div class="col-md-6">
+                  <label for="newAlojamientoEstado" class="form-label">Estado Inicial</label>
+                  <select class="form-select" id="newAlojamientoEstado" required>
+                    <option value="Activo" selected>Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-success" onclick="crearNuevoAlojamiento()">Crear Alojamiento</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- MODAL DE EDICIÓN DE USUARIO -->
+    <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title" id="editUserModalLabel"><i class="fas fa-user-edit me-2"></i> Editar Usuario: <span id="modalUserIdDisplay"></span></h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editUserForm">
+              <input type="hidden" id="editUserId">
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="editUserNombre" class="form-label">Nombre Completo</label>
+                  <input type="text" class="form-control" id="editUserNombre" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="editUserCorreo" class="form-label">Correo Electrónico</label>
+                  <input type="email" class="form-control" id="editUserCorreo" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="editUserCedula" class="form-label">Cédula / Identificación</label>
+                  <input type="text" class="form-control" id="editUserCedula">
+                </div>
+                <div class="col-md-6">
+                  <label for="editUserRol" class="form-label">Rol</label>
+                  <select class="form-select" id="editUserRol" required>
+                    <option value="USUARIO">USUARIO</option>
+                    <option value="ADMINISTRADOR">ADMIN</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="editUserEstado" class="form-label">Estado</label>
+                  <select class="form-select" id="editUserEstado" required>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                  </select>
+                </div>
+              </div>
+              
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" onclick="guardarCambiosUsuario()">Guardar Cambios</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE EDICIÓN DE ALOJAMIENTO -->
+    <div class="modal fade" id="editAlojamientoModal" tabindex="-1" aria-labelledby="editAlojamientoModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title" id="editAlojamientoModalLabel"><i class="fas fa-home me-2"></i> Editar Alojamiento: <span id="modalAlojamientoIdDisplay"></span></h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="editAlojamientoForm">
+              <input type="hidden" id="editAlojamientoId">
+              
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="editAlojamientoNombre" class="form-label">Nombre</label>
+                  <input type="text" class="form-control" id="editAlojamientoNombre" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="editAlojamientoUbicacion" class="form-label">Ubicación</label>
+                  <input type="text" class="form-control" id="editAlojamientoUbicacion" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="editAlojamientoPrecio" class="form-label">Precio Noche ($)</label>
+                  <input type="number" step="0.01" class="form-control" id="editAlojamientoPrecio" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="editAlojamientoCapacidad" class="form-label">Capacidad (Personas)</label>
+                  <input type="number" class="form-control" id="editAlojamientoCapacidad" required>
+                </div>
+                <div class="col-12">
+                  <label for="editAlojamientoDescripcion" class="form-label">Descripción</label>
+                  <textarea class="form-control" id="editAlojamientoDescripcion" rows="3"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label for="editAlojamientoEstado" class="form-label">Estado</label>
+                  <select class="form-select" id="editAlojamientoEstado" required>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                  </select>
+                </div>
+                
+                <!-- SECCIÓN DE GESTIÓN DE FOTOS -->
+                <div class="col-12 mt-4">
+                  <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-camera me-2"></i> Gestión de Fotos</h6>
+                  
+                  <!-- Área para subir nuevas fotos -->
+                  <div class="mb-3">
+                    <label for="alojamientoFotos" class="form-label">Subir nuevas imágenes</label>
+                    <input class="form-control" type="file" id="alojamientoFotos" multiple accept="image/*">
+                    <small class="text-muted">Seleccione una o varias imágenes para cargar.</small>
+                  </div>
+
+                  <!-- Visualización de fotos existentes -->
+                  <p class="text-muted small">Fotos existentes (haga clic en la <span class="badge bg-danger">X</span> para simular la eliminación):</p>
+                  <div id="currentAlojamientoPhotos" class="d-flex flex-wrap gap-2">
+                    <p class="text-muted" id="noPhotosMsg">No hay fotos cargadas.</p>
+                  </div>
+                </div>
+                
+              </div> <!-- End of row g-3 -->
+              
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-success" onclick="guardarCambiosAlojamiento()">Guardar Cambios</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script de Bootstrap y Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" xintegrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/A+0G5wP5D4bE7P5nO5N5GgB8h6" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" xintegrity="sha384-0pUGZvbkm6XF6gxjEnlLRwhJz58gM3EaK+p7hK3dK5YvjPz6i2z6G+0L5z8H6iN5T" crossorigin="anonymous"></script>
+
+    <script src="../public/js/perfiladmin.js"></script>
+
+</body>
+</html>

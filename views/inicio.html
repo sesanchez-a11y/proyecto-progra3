@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva tu Habitación - Hotel Oasis</title>
+    <!-- Carga de Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../public/css/inicio.css">
+</main>
+    <script src="../public/js/inicio.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- 1. Navegación Fija (Navbar de Bootstrap) -->
+    <header>
+        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm sticky-top" style="z-index: 40;">
+            <div class="container-fluid container-xl px-4 px-md-5">
+                <!-- Logo -->
+                <a href="#" class="navbar-brand text-2xl fw-bold d-flex align-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2"><path d="M18 20V8h2l3 3V3c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8l3-3h2v12h12zm-8-5v-2h4v2h-4zM7 8V4h10v4H7z"/></svg>
+                    Oasis
+                </a>
+
+                <!-- Botón de menú móvil -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Menú Principal y Botón de Login -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link text-dark hover:text-primary-teal" href="#">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark hover:text-primary-teal" href="#habitaciones">Habitaciones</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark hover:text-primary-teal" href="#servicios">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark hover:text-primary-teal" href="#contacto">Contacto</a></li>
+                    </ul>
+                    <!-- Botón de Login (Separado para desktop) -->
+                    <a href="login.html" class="btn btn-outline-info text-primary-teal border-primary-teal ms-md-3 mt-2 mt-md-0 d-none d-md-inline-flex align-items-center rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill me-1" viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+                        Mi Cuenta
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        <!-- 2. Sección Hero y Formulario de Búsqueda -->
+        <section class="hero-background text-white pt-5 pb-5 position-relative overflow-hidden">
+            <!-- Capa de oscurecimiento para mejor legibilidad -->
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50" style="z-index: 1;"></div>
+            
+            <div class="container text-center position-relative pt-5" style="z-index: 2;">
+                <h2 class="display-3 fw-bold mb-3">Encuentra tu Escape Perfecto</h2>
+                <p class="lead fw-light mb-5">Las mejores habitaciones con vista al mar te esperan.</p>
+            </div>
+
+            <!-- Formulario de Búsqueda (Flotante y Destacado) -->
+            <div class="search-form-container">
+                <form id="search-form">
+                    <div class="row g-3">
+                        <!-- Llegada -->
+                        <div class="col-12 col-md-3">
+                            <label for="checkin" class="form-label text-start d-block fw-semibold mb-1">Llegada</label>
+                            <input type="date" id="checkin" required class="form-control form-control-lg rounded-lg shadow-sm">
+                        </div>
+                        <!-- Salida -->
+                        <div class="col-12 col-md-3">
+                            <label for="checkout" class="form-label text-start d-block fw-semibold mb-1">Salida</label>
+                            <input type="date" id="checkout" required class="form-control form-control-lg rounded-lg shadow-sm">
+                        </div>
+                        <!-- Huéspedes -->
+                        <div class="col-12 col-md-3">
+                            <label for="guests" class="form-label text-start d-block fw-semibold mb-1">Huéspedes</label>
+                            <select id="guests" required class="form-select form-select-lg rounded-lg shadow-sm">
+                                <option value="1">1 Adulto</option>
+                                <option value="2">2 Adultos</option>
+                                <option value="3">3 Adultos</option>
+                                <option value="4+">4+ Huéspedes</option>
+                            </select>
+                        </div>
+                        <!-- Botón Buscar -->
+                        <div class="col-12 col-md-3 d-flex align-items-end pt-3 pt-md-0">
+                             <button type="submit" class="btn btn-primary btn-lg w-100 rounded-lg shadow-sm d-flex justify-content-center align-items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-search me-2" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. Sección de Habitaciones Destacadas -->
+        <section id="habitaciones" class="featured-rooms py-5 mt-5">
+            <div class="container container-xl px-4 px-md-5">
+                <h3 class="display-5 fw-bold text-center mb-2">Nuestras Habitaciones</h3>
+                <p class="text-center text-lg text-secondary mb-5 pb-3">
+                    Una selección de nuestros espacios más exclusivos, diseñados para tu máximo confort.
+                </p>
+
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <!-- Habitación 1: Suite de Lujo -->
+                    <div class="col">
+                        <div class="card h-100 shadow-lg border-0 rounded-xl transition duration-300 hover:shadow-2xl">
+                            <img src="https://res.cloudinary.com/worldpackers/image/upload/c_fill,f_auto,q_auto,w_1024/v1/guides/article_cover/vaq5htannvurztoowzdb?_a=BACAGSGT" class="card-img-top rounded-t-xl" alt="Suite de Lujo con Jacuzzi" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-4">
+                                <h4 class="card-title fw-bold mb-2">Suite Presidencial</h4>
+                                <p class="card-text text-secondary mb-4 small">Cama King Size, jacuzzi privado y vistas panorámicas. La experiencia más exclusiva.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fs-4 fw-bolder text-primary-teal">$450/noche</span>
+                                    <button class="btn btn-primary rounded-lg">Ver Detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Habitación 2: Doble Estándar -->
+                    <div class="col">
+                        <div class="card h-100 shadow-lg border-0 rounded-xl transition duration-300 hover:shadow-2xl">
+                            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2b/fb/c1/c9/hotel-indigo-galapagos.jpg?w=1200&h=-1&s=1" class="card-img-top rounded-t-xl" alt="Habitación Doble Estándar" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-4">
+                                <h4 class="card-title fw-bold mb-2">Doble con Balcón</h4>
+                                <p class="card-text text-secondary mb-4 small">Dos camas matrimoniales, baño privado y acceso a balcón con vista al jardín.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fs-4 fw-bolder text-primary-teal">$180/noche</span>
+                                    <button class="btn btn-primary rounded-lg">Ver Detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Habitación 3: Familiar -->
+                    <div class="col">
+                        <div class="card h-100 shadow-lg border-0 rounded-xl transition duration-300 hover:shadow-2xl">
+                            <img src="https://i0.wp.com/foodandpleasure.com/wp-content/uploads/2020/02/oteles-romanticos-puerto-vallarta-7.jpg?fit=2048%2C1479&ssl=1" class="card-img-top rounded-t-xl" alt="Habitación Familiar Espaciosa" style="height: 200px; object-fit: cover;">
+                            <div class="card-body p-4">
+                                <h4 class="card-title fw-bold mb-2">Habitación Familiar</h4>
+                                <p class="card-text text-secondary mb-4 small">Amplio espacio para 4 personas con área de estar y cocineta. Ideal para familias.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fs-4 fw-bolder text-primary-teal">$299/noche</span>
+                                    <button class="btn btn-primary rounded-lg">Ver Detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. Pie de página (Footer) -->
+    <footer class="bg-primary-dark text-white mt-5 pt-5 pb-3">
+        <div class="container container-xl px-4 px-md-5">
+            <div class="row g-4">
+                <!-- Columna 1: Logo y Slogan -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h5 class="fs-5 fw-bold text-white mb-3">Hotel Oasis</h5>
+                    <p class="text-secondary small">Tu hogar lejos del hogar. Reservas sencillas, experiencias inolvidables.</p>
+                </div>
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h5 class="fs-5 fw-semibold mb-3">Mapa del Sitio</h5>
+                    <ul class="list-unstyled space-y-2">
+                        <li><a href="#" class="text-secondary text-decoration-none small hover:text-primary-teal">Inicio</a></li>
+                        <li><a href="#habitaciones" class="text-secondary text-decoration-none small hover:text-primary-teal">Habitaciones</a></li>
+                        <li><a href="#servicios" class="text-secondary text-decoration-none small hover:text-primary-teal">Servicios</a></li>
+                    </ul>
+                </div>
+                <!-- Columna 3: Legal -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h5 class="fs-5 fw-semibold mb-3">Información Legal</h5>
+                    <ul class="list-unstyled space-y-2">
+                        <li><a href="#" class="text-secondary text-decoration-none small hover:text-primary-teal">Términos y Condiciones</a></li>
+                        <li><a href="#" class="text-secondary text-decoration-none small hover:text-primary-teal">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+                <!-- Columna 4: Contacto -->
+                <div id="contacto" class="col-12 col-md-6 col-lg-3">
+                    <h5 class="fs-5 fw-semibold mb-3">Contáctanos</h5>
+                    <p class="text-secondary small d-flex align-items-center mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telephone-fill me-2" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.2 3.737 4.298 5.638a.5.5 0 0 0 .707.707L7.618 4.455l2.611 2.611a1.745 1.745 0 0 1 .163 2.61l-1.879 1.879 1.488 1.488 1.879-1.879a1.745 1.745 0 0 1 2.61-.163l.163-.257a1.745 1.745 0 0 1 .163 2.61l-1.879 1.879a.5.5 0 0 0-.707.707l1.488 1.488 1.879-1.879a1.745 1.745 0 0 1 2.61-.163l.163-.257a1.745 1.745 0 0 1 .163 2.61l-1.879 1.879a.5.5 0 0 0-.707.707l-1.488-1.488-1.879 1.879a1.745 1.745 0 0 1-2.61-.163l-.257-.163a1.745 1.745 0 0 1-.163-2.61l1.879-1.879-1.488-1.488-1.879 1.879a1.745 1.745 0 0 1-2.61.163l-.163.257a1.745 1.745 0 0 1-.163-2.61l1.879-1.879-1.488-1.488L.785 4.511A1.745 1.745 0 0 1 .622 1.898z"/></svg>
+                        +593 99 123 4567
+                    </p>
+                    <p class="text-secondary small d-flex align-items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope-fill me-2" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.513L0 4.697zM6.718 10.413L16 5.827v-1.13L8 9.414l-8-4.717v1.13l5.803 3.513z"/></svg>
+                        info@hoteloasis.com
+                    </p>
+                </div>
+            </div>
+            
+            <hr class="border-secondary my-4">
+            <div class="text-center text-secondary small">
+                &copy; 2025 Hotel Oasis. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carga de Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para manejador del formulario de búsqueda -->
+    <script>
+        document.getElementById('search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').value;
+            
+            // Creación de un modal simple de Bootstrap para simular el mensaje
+            const modalHtml = `
+                <div class="modal fade" id="searchResultModal" tabindex="-1" aria-labelledby="searchResultModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content rounded-xl shadow-lg border-0">
+                            <div class="modal-header border-0 pb-0">
+                                <h5 class="modal-title fw-bold text-primary-teal d-flex align-items-center" id="searchResultModalLabel">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-calendar-check-fill me-2" viewBox="0 0 16 16"><path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4V.5zm11 2.5v1H1V3a1 1 0 0 1 1-1h1v1a.5.5 0 0 0 1 0V2h2v1a.5.5 0 0 0 1 0V2h2v1a.5.5 0 0 0 1 0V2h1a1 1 0 0 1 1 1zM0 13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5H0v8zm13.354-7.854a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></svg>
+                                    Búsqueda Iniciada
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body text-start">
+                                <p class="text-gray-700 mb-3">Buscando disponibilidad con los siguientes parámetros:</p>
+                                <ul class="list-unstyled small bg-light p-3 rounded-lg border">
+                                    <li><span class="fw-bold">Llegada:</span> ${checkin || 'No especificada'}</li>
+                                    <li><span class="fw-bold">Salida:</span> ${checkout || 'No especificada'}</li>
+                                    <li><span class="fw-bold">Huéspedes:</span> ${guests}</li>
+                                </ul>
+                            </div>
+                            <div class="modal-footer border-0 pt-0">
+                                <button type="button" class="btn btn-primary rounded-lg" data-bs-dismiss="modal">Aceptar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Eliminar cualquier modal anterior y agregar el nuevo
+            document.querySelectorAll('#searchResultModal').forEach(el => el.remove());
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+            // Mostrar el modal usando la API de Bootstrap
+            const searchModal = new bootstrap.Modal(document.getElementById('searchResultModal'));
+            searchModal.show();
+        });
+    </script>
+</body>
+</html>
